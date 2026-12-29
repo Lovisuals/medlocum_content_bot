@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?run setup.sh}
+      POSTGRES_DB: ${POSTGRES_DB:?run setup.sh}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run setup.sh}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    logging: &limits
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  bot:
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:?run setup.sh}
+      OWNER_ID: ${OWNER_ID:?run setup.sh}
+      CHAT_IDS: ${CHAT_IDS:?run setup.sh}
+      CLIENT_CONFIG: /app/client.json
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    volumes:
+      - type: bind
+        source: ${CLIENT_CONFIG_FILE:-./client.json}
+        target: /app/client.json
+        read_only: true
+        bind: { create_host_path: false }
+    logging: *limits
+
+volumes:
+  data: {}

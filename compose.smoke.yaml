@@ -1,0 +1,4 @@
+# Exercise the image and DB, while denying runtime internet access.
+networks:
+  default:
+    internal: true

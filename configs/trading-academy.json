@@ -1,0 +1,31 @@
+{
+  "brand": "Example Trading Academy",
+  "bot_name": "Academy Desk",
+  "accent": "#1e3a5f",
+  "icon": "📘",
+  "timezone": "Africa/Lagos",
+  "welcome": "Welcome to the study group. See the timetable and rules before joining a session.",
+  "rules": [
+    "Use paper trading for examples; do not solicit deposits or promise returns.",
+    "Do not share member contact details or private strategies."
+  ],
+  "support": [],
+  "faq": {
+    "risk": "Examples are for education, not trade recommendations.",
+    "class": "See the pinned timetable for your cohort."
+  },
+  "starter_posts": [
+    "Orientation and risk notice",
+    "This week's session plan",
+    "How to join a workshop",
+    "Chart review exercise",
+    "Journal template",
+    "Ask a risk question",
+    "Practice session reminder",
+    "Peer-review guidelines",
+    "Office hours",
+    "End-of-week reflection"
+  ],
+  "blocked_terms": [],
+  "sponsored_ads": false
+}

@@ -1,0 +1,31 @@
+{
+  "brand": "Community House",
+  "bot_name": "Member Desk",
+  "accent": "#45416b",
+  "icon": "📬",
+  "timezone": "Africa/Lagos",
+  "welcome": "Welcome. Start here for the schedule, house rules and a person who can help.",
+  "rules": [
+    "Be considerate. Ask before sharing another member’s information.",
+    "Keep promotions in approved spaces."
+  ],
+  "support": [],
+  "faq": {
+    "schedule": "Session times are announced in the community channel.",
+    "support": "Use /support to see the community’s support route."
+  },
+  "starter_posts": [
+    "Welcome to the community",
+    "Where to find the schedule",
+    "Meet your hosts",
+    "This week’s discussion",
+    "Friday workshop",
+    "Ask the team",
+    "How to contribute",
+    "Help a new member",
+    "Member feedback",
+    "Next week’s notice"
+  ],
+  "blocked_terms": [],
+  "sponsored_ads": false
+}
